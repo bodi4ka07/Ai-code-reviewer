@@ -1,4 +1,5 @@
 import { Icon } from './Icon.jsx';
+import InstallButton from './InstallButton.jsx';
 
 // Спільна оболонка для входу, реєстрації, відновлення пароля та підтвердження email
 const COPY = {
@@ -105,7 +106,12 @@ export default function AuthLayout({ children, mode = 'up' }) {
           <span>Чат про ваш код</span>
         </div>
       </div>
-      <div className="auth-form">{children}</div>
+      <div className="auth-form">
+        <div className="auth-stack">
+          {children}
+          <InstallButton />
+        </div>
+      </div>
     </div>
   );
 }

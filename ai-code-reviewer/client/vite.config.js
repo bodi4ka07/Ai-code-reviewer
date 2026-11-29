@@ -36,10 +36,17 @@ export default defineConfig({
         short_name: 'Code Reviewer',
         description: "Автоматичне рев'ю коду за допомогою AI",
         lang: 'uk',
+        id: '/',
         start_url: '/',
         display: 'standalone',
         background_color: '#0a0a0c',
         theme_color: '#0a0a0c',
+        categories: ['developer', 'productivity'],
+        // Швидкі дії в меню ярлика встановленого застосунку
+        shortcuts: [
+          { name: 'Проєкти', url: '/', icons: [{ src: 'icons/icon-192.png', sizes: '192x192' }] },
+          { name: 'Чат з AI', short_name: 'Чат', url: '/chat', icons: [{ src: 'icons/icon-192.png', sizes: '192x192' }] },
+        ],
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
