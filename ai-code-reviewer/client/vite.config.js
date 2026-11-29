@@ -43,7 +43,8 @@ export default defineConfig({
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
-          // Окремий файл на всю площу: Android сам обрізає його під форму іконки, знак лишається в безпечній зоні
+          // Окремий файл на всю площу: Android сам обрізає його під форму іконки, знак лишається в безпечній зоні.
+          // Кути заокруглені, бо Windows бере цей файл для ярлика без обрізання; Android цих кутів не показує
           { src: 'icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
