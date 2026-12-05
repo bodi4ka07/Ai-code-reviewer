@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { registerSW } from 'virtual:pwa-register';
 import App from './App.jsx';
 import { AuthProvider } from './auth.jsx';
+import './install.js'; // підписка на подію встановлення має з'явитися до першого показу сторінки
 import './styles.css';
 
 registerSW({ immediate: true });

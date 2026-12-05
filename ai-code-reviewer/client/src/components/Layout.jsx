@@ -3,6 +3,7 @@ import { useAuth } from '../auth.jsx';
 import { useKeyboardState } from '../keyboard.js';
 import { useTheme } from '../theme.js';
 import { Icon } from './Icon.jsx';
+import InstallButton from './InstallButton.jsx';
 
 export default function Layout() {
   const { user, logout } = useAuth();
@@ -33,6 +34,7 @@ export default function Layout() {
           <Icon name="chat" /> Чат
         </NavLink>
         <div className="side-foot">
+          <InstallButton />
           <button className="theme" onClick={toggleTheme}>
             <Icon name={themeIcon} /> {theme === 'dark' ? 'Світла тема' : 'Темна тема'}
           </button>
