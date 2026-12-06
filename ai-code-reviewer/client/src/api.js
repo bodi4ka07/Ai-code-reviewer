@@ -29,7 +29,8 @@ function errorMessage(data, status) {
 }
 
 async function request(path, { method = 'GET', body, form } = {}) {
-  const headers = {};
+  // Безкоштовний тунель ngrok без цього заголовка віддає на запити сторінку-попередження замість відповіді сервера
+  const headers = { 'ngrok-skip-browser-warning': '1' };
   const token = getToken();
   if (token) headers.Authorization = `Bearer ${token}`;
 
@@ -51,6 +52,8 @@ async function request(path, { method = 'GET', body, form } = {}) {
   if (res.status === 204) return null;
 
   const data = await res.json().catch(() => null);
+  // Відповідь без JSON означає, що замість сервера відповів хтось проміжний (тунель, проксі)
+  if (res.ok && data === null) throw new ApiError('Сервер повернув неочікувану відповідь', res.status);
   if (!res.ok) {
     if (res.status === 401 && token) onUnauthorized();
     throw new ApiError(errorMessage(data, res.status), res.status);
